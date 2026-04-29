@@ -1,0 +1,174 @@
+/* ==== Your existing styles (unchanged) ==== */
+input[type="text"], select {
+  width: 90%;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #000000ff;
+ 
+  outline: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus, select:focus {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button {
+  padding: 10px 25px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#downloadBtn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#downloadBtn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.05);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  padding: 15px 30px;
+  color: white;
+  border-radius: 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #ffcc00;
+}
+
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('gradientBackground.png');
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Keep original container style but it now sits inside the left panel */
+#meme-container {
+  margin: 0 auto;
+  max-width: 420px;
+  border: 4px solid;
+  padding: 10px;
+  border-radius: 10px;
+  background: #aba071ff;
+}
+
+/* Image default */
+img {
+  margin-top: 10px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* ==== New layout additions for two boxes ==== */
+.wrapper {
+  max-width: 1100px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: left; /* so inputs align nicely */
+  backdrop-filter: blur(4px);
+}
+
+.panel-title {
+  margin: 0 0 10px 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Right panel preview area */
+#output-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preview-area {
+  width: 100%;
+  min-height: 420px;           /* ensures visible box even before image loads */
+  display: grid;
+  place-items: center;
+  background: #aba071ff;
+  border: 4px solid;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.preview-area img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Make it stack on small screens */
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    text-align: center;
+  }
+}

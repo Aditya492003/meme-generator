@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MemeifyAI</title>
+  <link rel="stylesheet" href="meme.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">MemeifyAI</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://chat.deepseek.com/">Quick-Chat</a></li>
+      <li><a href="#">Quick AI</a></li>
+    </ul>
+  </nav>
+
+  <h1>AI MEME GENERATOR 😂</h1>
+
+  <!-- Two-column wrapper -->
+  <div class="wrapper">
+    <!-- Left: Controls box -->
+    <div class="panel" id="controls-panel">
+      <h2 class="panel-title">Create Meme</h2>
+
+      <div id="meme-container">
+        <select id="template">
+          <option value="">select meme</option>
+          <option value="181913649">drake 2 face</option>
+          <option value="87743020">2 button superhero</option>
+          <option value="400636857">binod</option>
+          <option value="132268462">Badass gandhi</option>
+        </select>
+
+        <input type="text" id="topText" placeholder="Enter 1st Text" />
+        <input type="text" id="bottomText" placeholder="Enter 2nd Text" />
+        <input type="text" id="extraText" placeholder="Enter 3rd Text (optional)" />
+
+        <button onclick="generateMeme()">Generate</button>
+      </div>
+    </div>
+
+    <!-- Right: Output/Preview box -->
+    <div class="panel" id="output-panel">
+      <h2 class="panel-title">Preview</h2>
+
+      <div class="preview-area">
+        <img id="memeImage" src="" alt="Your meme will appear here" />
+      </div>
+
+      <a id="downloadBtn" download="meme.png">Download</a>
+    </div>
+  </div>
+
+  <script>
+    async function generateMeme(){
+      const topText = document.getElementById("topText").value;
+      const bottomText = document.getElementById("bottomText").value;
+      const extraText = document.getElementById("extraText").value;
+      const template_id = document.getElementById("template").value;
+      const memeImage = document.getElementById("memeImage");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      const url = `https://api.imgflip.com/caption_image`;
+      const username = "AdityaChavan8279";
+      const password = "tsjx5801";
+
+      const formData = new URLSearchParams();
+      formData.append("template_id", template_id);
+      formData.append("username", username);
+      formData.append("password", password);
+      formData.append("text0", topText);
+      formData.append("text1", bottomText);
+      formData.append("text3", extraText);
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+
+        if (data.success){
+          memeImage.src = data.data.url;
+          downloadBtn.href = data.data.url;
+        } else {
+          alert("Error " + data.error_message);
+        }
+      } catch (error){
+        alert("something went wrong");
+      }
+    }
+  </script>
+</body>
+</html>
